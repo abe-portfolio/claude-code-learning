@@ -1,0 +1,51 @@
+# ==========================================================
+# Git に上げないファイル（このリポジトリは public です）
+# ==========================================================
+
+# --- 秘密情報・認証情報 ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*-key.json
+*credentials*.json
+service-account*.json
+application_default_credentials.json
+
+# --- Terraform（state には秘密情報や実リソース ID が入る）---
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# 注: .terraform.lock.hcl はプロバイダのバージョン固定のためコミットします
+
+# --- Claude Code の個人設定 ---
+CLAUDE.local.md
+.claude/settings.local.json
+
+# --- Go のビルド成果物 ---
+/bin/
+*.exe
+*.test
+*.out
+coverage.*
+
+# --- OS / エディタ ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- 作業用の一時ファイル（プロジェクトファイル側の控え）---
+.git-bundle-tmp/

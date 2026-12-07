@@ -1,0 +1,23 @@
+# 3 つのイメージを Cloud Build でまとめてビルド & push します。
+#   gcloud builds submit --config cloudbuild.yaml --substitutions=_REGION=asia-northeast1,_TAG=v1 .
+substitutions:
+  _REGION: asia-northeast1
+  _REPO: multi-agent-samples
+  _TAG: latest
+steps:
+  - id: orchestrator
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "--build-arg", "APP=orchestrator", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/orchestrator:${_TAG}", "."]
+    waitFor: ["-"]
+  - id: pipeline
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "--build-arg", "APP=pipeline", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/pipeline:${_TAG}", "."]
+    waitFor: ["-"]
+  - id: evalloop
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "--build-arg", "APP=evalloop", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/evalloop:${_TAG}", "."]
+    waitFor: ["-"]
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/orchestrator:${_TAG}
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/pipeline:${_TAG}
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/evalloop:${_TAG}
